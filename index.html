@@ -314,7 +314,7 @@ function table(headers,rows){
  return `<div class="table-wrap"><table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.length?rows.join(""):`<tr><td colspan="${headers.length}" class="empty">Tiada rekod. Tekan Tambah Rekod untuk bermula.</td></tr>`}</tbody></table></div>`;
 }
 function banner(){
- return `<div class="hero"><img src="assets/breeder-pro-360-banner.png" alt="BREEDER PRO 360"
+ return `<div class="hero"><img src="/Breeder-pro-360/assets/breeder-pro-360-banner.png" alt="BREEDER PRO 360"
  onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
  <div class="hero-fallback"><h1>BREEDER <span>PRO</span> 360</h1>
  <p>SMART BREEDER FARM MANAGEMENT SYSTEM</p></div></div>`;
