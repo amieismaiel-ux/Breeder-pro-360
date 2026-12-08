@@ -1,0 +1,607 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1422">
+<title>BREEDER PRO 360 | Smart Farm Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#0a1321;--panel:#111e30;--panel2:#192a40;
+--gold:#d9b875;--gold2:#f2d99f;--silver:#e4e9ef;
+--text:#edf2f8;--muted:#91a2b8;--line:#293b52;
+--green:#48c69c;--red:#f07880;--blue:#70afe9;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px Inter,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{min-height:100vh}
+.sidebar{
+ position:fixed;inset:0 auto 0 0;width:250px;z-index:20;
+ background:#0d1929;border-right:1px solid var(--line);
+ padding:20px 14px;overflow:auto;transition:.25s
+}
+.brand{padding:7px 8px 20px;border-bottom:1px solid var(--line);margin-bottom:17px}
+.brand-row{display:flex;align-items:center;gap:11px}
+.brand-icon{width:43px;height:43px;border:1px solid #927b4d;border-radius:12px;
+ display:grid;place-items:center;font-size:24px;color:var(--gold);
+ background:linear-gradient(145deg,#2b3c55,#111d2e)}
+.brand h1{font:900 16px Montserrat;margin:0;letter-spacing:-.6px}
+.brand h1 span{color:var(--gold)}
+.brand small{display:block;color:var(--muted);font-size:8px;letter-spacing:1px;margin-top:5px}
+.nav-label{font-size:9px;color:#657991;letter-spacing:1.5px;font-weight:800;padding:13px 10px 6px}
+.nav button{width:100%;display:flex;align-items:center;gap:11px;background:none;border:0;
+ color:#aab9ca;padding:11px 12px;border-radius:8px;text-align:left;margin:2px 0;
+ font-weight:600;font-size:12px}
+.nav button:hover,.nav button.active{background:#203149;color:var(--gold2)}
+.nav button.active{box-shadow:inset 3px 0 var(--gold)}
+.nav-icon{width:20px;text-align:center;font-size:16px}
+.side-footer{border-top:1px solid var(--line);margin-top:25px;padding:14px 10px;
+ color:#72849b;font-size:9px;line-height:1.8}
+.main{margin-left:250px;min-height:100vh}
+.topbar{height:68px;position:sticky;top:0;z-index:15;background:#0e1929;
+ border-bottom:1px solid var(--line);display:flex;align-items:center;
+ justify-content:space-between;padding:0 27px;gap:12px}
+.topbar h2{font:700 15px Montserrat;margin:0}
+.topbar small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.top-actions{display:flex;align-items:center;gap:8px}
+.farm-select{width:auto;min-width:155px;max-width:210px}
+.content{padding:24px 27px 50px;max-width:1550px;margin:auto}
+.hero{position:relative;overflow:hidden;border:1px solid #79623d;border-radius:15px;
+ background:#101d30;margin-bottom:22px}
+.hero img{display:block;width:100%;height:auto;min-height:155px;max-height:285px;object-fit:cover}
+.hero-fallback{display:none;padding:30px;text-align:center}
+.hero-fallback h1{font:900 clamp(25px,5vw,48px) Montserrat;margin:0;color:var(--silver)}
+.hero-fallback span{color:var(--gold)}
+.hero-fallback p{font-size:11px;letter-spacing:2px;color:var(--gold2)}
+.page-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:19px}
+.page-head h2{font:800 22px Montserrat;margin:0}
+.page-head p{color:var(--muted);font-size:11px;margin:6px 0 0}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);
+ padding:9px 13px;border-radius:8px;font-size:11px;font-weight:700}
+.btn:hover{filter:brightness(1.18)}
+.btn.gold{background:linear-gradient(130deg,#efd59c,#b68b48);color:#172033;border:0}
+.btn.red{color:#ff9ca2;border-color:#74404a}
+.btn.small{padding:6px 9px;font-size:10px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.stat{background:linear-gradient(145deg,#172940,#101d30);border:1px solid var(--line);
+ border-radius:12px;padding:16px;position:relative;overflow:hidden}
+.stat:after{content:"";position:absolute;width:85px;height:85px;border-radius:50%;
+ background:#d9b8750c;right:-28px;top:-30px}
+.stat-label{color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.4px}
+.stat-value{font:800 24px Montserrat;margin:10px 0 5px;letter-spacing:-1px}
+.stat-foot{font-size:9px;color:var(--muted)}
+.stat-icon{position:absolute;right:15px;top:14px;color:var(--gold);font-size:19px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:17px;min-width:0}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}
+.card-head h3{font:700 13px Montserrat;margin:0}
+.card-head small{font-size:10px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin-bottom:15px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:11px}
+th{background:#1a2b41;color:var(--muted);font-size:9px;letter-spacing:.5px;text-align:left}
+th,td{padding:11px 10px;border-bottom:1px solid var(--line)}
+td{color:#dce5ef}
+tr:last-child td{border-bottom:0}
+.empty{text-align:center;color:var(--muted);padding:28px!important}
+.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#293b52;color:#bdd0e5;font-size:9px;font-weight:700}
+.pill.good{background:#153c35;color:#75dfb9}
+.pill.bad{background:#43262f;color:#ffa1a7}
+.pill.gold{background:#44391f;color:#f0d18d}
+.bar-list{display:grid;gap:14px}
+.bar-item{display:grid;grid-template-columns:90px 1fr 45px;gap:9px;align-items:center;font-size:10px}
+.bar-item label{color:var(--muted)}
+.bar-item b{text-align:right}
+.progress{height:7px;background:#26364a;border-radius:10px;overflow:hidden}
+.progress span{height:100%;display:block;background:linear-gradient(90deg,#b18a49,#efd99f)}
+.house-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.house-card{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:15px}
+.house-card h3{font:700 13px Montserrat;margin:0}
+.house-card p{font-size:10px;color:var(--muted)}
+.house-number{font:800 23px Montserrat;color:var(--gold);margin-top:15px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.search{max-width:280px}
+input,select,textarea{background:#0c1828;border:1px solid var(--line);color:var(--text);
+ border-radius:8px;padding:10px 11px;outline:none;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+.modal-bg{position:fixed;inset:0;background:#000b;z-index:40;display:none;
+ align-items:center;justify-content:center;padding:14px}
+.modal-bg.show{display:flex}
+.modal{width:min(570px,100%);max-height:90vh;overflow:auto;background:#14243a;
+ border:1px solid #46566c;border-radius:14px;padding:21px}
+.modal h3{font:800 17px Montserrat;margin:0 0 17px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-size:10px;color:#b9c7d6;font-weight:700}
+textarea{min-height:70px;resize:vertical}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:17px}
+.notice{padding:12px 14px;background:#302a1d;border:1px solid #665536;color:#eed9a5;
+ border-radius:8px;font-size:10px;line-height:1.7;margin-bottom:15px}
+.report-card{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:16px}
+.report-card h3{font:700 12px Montserrat;margin:0 0 8px}
+.report-card p{color:var(--muted);font-size:10px;line-height:1.7}
+.toast{position:fixed;bottom:20px;right:20px;background:#173b34;color:#a4f1d6;
+ border:1px solid #367e6b;padding:12px 17px;border-radius:9px;display:none;z-index:60;font-size:11px}
+.toast.show{display:block}
+.mobile-menu{display:none}
+@media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.house-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){
+ .sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}
+ .main{margin-left:0}.mobile-menu{display:block}.topbar{padding:0 13px}
+ .content{padding:16px 12px 35px}.topbar h2{font-size:13px}
+ .farm-select{min-width:110px;max-width:145px;font-size:10px}
+ .grid2{grid-template-columns:1fr}.house-grid{grid-template-columns:repeat(2,1fr)}
+ .page-head{align-items:flex-start;flex-direction:column}
+ .hero img{min-height:110px;object-fit:cover}
+ .hide-mobile{display:none}
+}
+@media(max-width:390px){.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+ <div class="brand">
+  <div class="brand-row">
+   <div class="brand-icon">♟</div>
+   <div><h1>BREEDER <span>PRO 360</span></h1>
+   <small>SMART BREEDER FARM MANAGEMENT</small></div>
+  </div>
+ </div>
+ <nav class="nav">
+  <div class="nav-label">MAIN MENU</div>
+  <button class="active" data-page="dashboard"><span class="nav-icon">◈</span>Dashboard</button>
+  <button data-page="houses"><span class="nav-icon">▦</span>Pengurusan Rumah</button>
+  <button data-page="flocks"><span class="nav-icon">♧</span>Rekod Flock</button>
+  <div class="nav-label">FARM OPERATIONS</div>
+  <button data-page="eggs"><span class="nav-icon">◉</span>Pengeluaran Telur</button>
+  <button data-page="feed"><span class="nav-icon">▤</span>Rekod Makanan</button>
+  <button data-page="mortality"><span class="nav-icon">✚</span>Kematian & Culling</button>
+  <button data-page="weights"><span class="nav-icon">⚖</span>Berat & Uniformity</button>
+  <button data-page="vaccines"><span class="nav-icon">♢</span>Program Vaksin</button>
+  <div class="nav-label">MANAGEMENT</div>
+  <button data-page="reports"><span class="nav-icon">▥</span>Laporan</button>
+  <button data-page="settings"><span class="nav-icon">⚙</span>Pengurusan Farm</button>
+  <button data-page="backup"><span class="nav-icon">⇅</span>Backup & Restore</button>
+ </nav>
+ <div class="side-footer">BREEDER PRO 360<br>SMART FARM MANAGEMENT<br>VERSION 1.1 PREMIUM</div>
+</aside>
+
+<main class="main">
+ <header class="topbar">
+  <div style="display:flex;align-items:center;gap:11px">
+   <button class="btn mobile-menu" id="menuBtn">☰</button>
+   <div><h2 id="topTitle">Dashboard</h2><small id="topSub">Farm overview</small></div>
+  </div>
+  <div class="top-actions">
+   <select class="farm-select" id="farmSwitcher" aria-label="Pilih farm"></select>
+   <button class="btn hide-mobile" onclick="go('backup')">⇅ Backup</button>
+  </div>
+ </header>
+ <section class="content" id="content"></section>
+</main>
+</div>
+
+<div class="modal-bg" id="modalBg">
+ <div class="modal">
+  <h3 id="modalTitle">Tambah Rekod</h3>
+  <form id="recordForm">
+   <div class="form-grid" id="formFields"></div>
+   <div class="modal-actions">
+    <button type="button" class="btn" onclick="closeModal()">Batal</button>
+    <button type="submit" class="btn gold">Simpan Rekod</button>
+   </div>
+  </form>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const STORE="BREEDER_PRO_360_V11";
+const ACTIVE="BREEDER_PRO_360_ACTIVE";
+const $=s=>document.querySelector(s);
+const $$=s=>document.querySelectorAll(s);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const today=()=>new Date().toISOString().slice(0,10);
+const freshDB=()=>({houses:[],flocks:[],eggs:[],feed:[],mortality:[],weights:[],vaccines:[]});
+
+function initialStore(){
+ const db=freshDB();
+ db.houses=Array.from({length:4},(_,i)=>({id:uid(),name:"Rumah "+(i+1),capacity:0,notes:""}));
+ return {farms:[{id:"gurun1",name:"Gurun Farm 1",location:"Gurun",db}]};
+}
+function loadStore(){
+ try{
+  const x=JSON.parse(localStorage.getItem(STORE));
+  if(x&&Array.isArray(x.farms)&&x.farms.length)return x;
+ }catch(e){}
+ return initialStore();
+}
+let store=loadStore();
+let activeId=localStorage.getItem(ACTIVE)||store.farms[0].id;
+if(!store.farms.some(f=>f.id===activeId))activeId=store.farms[0].id;
+let page="dashboard",editingId=null,moduleNow=null,searchText="";
+
+function save(){
+ localStorage.setItem(STORE,JSON.stringify(store));
+ localStorage.setItem(ACTIVE,activeId);
+}
+function farm(){return store.farms.find(f=>f.id===activeId)}
+function db(){return farm().db}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function n(v){return Number(v)||0}
+function fmt(v){return n(v).toLocaleString("en-MY",{maximumFractionDigits:2})}
+function dateFmt(v){return v?new Date(v+"T00:00:00").toLocaleDateString("en-MY"):"-"}
+function ageDays(date){return date?Math.max(0,Math.floor((new Date(today())-new Date(date+"T00:00:00"))/86400000)):0}
+function ageText(date){let d=ageDays(date);return Math.floor(d/7)+" minggu "+d%7+" hari"}
+function notify(msg){let t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2400)}
+function activeFlocks(){return db().flocks.filter(f=>f.status!=="Selesai")}
+function flockLoss(id){return db().mortality.filter(m=>m.flockId===id).reduce((s,m)=>s+n(m.deaths)+n(m.culls),0)}
+function live(f){return Math.max(0,n(f.female)+n(f.male)-flockLoss(f.id))}
+function totalBirds(){return activeFlocks().reduce((s,f)=>s+live(f),0)}
+function todaySum(key,field){return db()[key].filter(x=>x.date===today()).reduce((s,x)=>s+n(x[field]),0)}
+function flockName(id){return esc(db().flocks.find(f=>f.id===id)?.name||"Flock tidak ditemui")}
+function houseOptions(){return db().houses.map(h=>({value:h.name,label:h.name}))}
+function flockOptions(){return db().flocks.map(f=>({value:f.id,label:f.name+" ("+f.house+")"}))}
+
+const titles={
+ dashboard:["Dashboard","Ringkasan operasi ladang"],
+ houses:["Pengurusan Rumah","Pengurusan rumah ayam"],
+ flocks:["Rekod Flock","Pengurusan kumpulan ayam"],
+ eggs:["Pengeluaran Telur","Rekod pengeluaran harian"],
+ feed:["Rekod Makanan","Pemantauan penggunaan makanan"],
+ mortality:["Kematian & Culling","Pemantauan populasi ayam"],
+ weights:["Berat & Uniformity","Pemantauan berat badan"],
+ vaccines:["Program Vaksin","Jadual dan rekod vaksin"],
+ reports:["Laporan","Analisis prestasi ladang"],
+ settings:["Pengurusan Farm","Pengurusan multi-farm"],
+ backup:["Backup & Restore","Keselamatan data ladang"]
+};
+const configs={
+ flocks:{title:"Rekod Flock",fields:[
+ ["name","Nama Flock","text",1],["house","Rumah Ayam","select",1,"houses"],
+ ["breed","Baka Ayam","text"],["startDate","Tarikh DOC / Masuk","date",1],
+ ["female","Jumlah Betina","number",1],["male","Jumlah Jantan","number",1],
+ ["status","Status","select",1,["Aktif","Selesai"]],["notes","Catatan","textarea"]
+ ],cols:["FLOCK","RUMAH","BAKA","TARIKH MASUK","UMUR","BETINA","JANTAN","HIDUP","STATUS"]},
+ eggs:{title:"Pengeluaran Telur",fields:[
+ ["date","Tarikh","date",1],["flockId","Flock","select",1,"flocks"],
+ ["total","Jumlah Telur","number",1],["good","Telur Baik","number"],
+ ["cracked","Retak / Pecah","number"],["dirty","Kotor","number"],
+ ["double","Double Yolk","number"],["notes","Catatan","textarea"]
+ ],cols:["TARIKH","FLOCK","JUMLAH","BAIK","RETAK","KOTOR","DOUBLE YOLK"]},
+ feed:{title:"Rekod Makanan",fields:[
+ ["date","Tarikh","date",1],["flockId","Flock","select",1,"flocks"],
+ ["feedType","Jenis Makanan","text",1],["kg","Jumlah Makanan (kg)","number",1],
+ ["grams","Gram / ekor","number"],["notes","Catatan","textarea"]
+ ],cols:["TARIKH","FLOCK","JENIS MAKANAN","JUMLAH KG","GRAM/EKOR"]},
+ mortality:{title:"Kematian & Culling",fields:[
+ ["date","Tarikh","date",1],["flockId","Flock","select",1,"flocks"],
+ ["deaths","Kematian","number"],["culls","Culling","number"],
+ ["cause","Punca / Sebab","text"],["notes","Catatan","textarea"]
+ ],cols:["TARIKH","FLOCK","KEMATIAN","CULLING","PUNCA"]},
+ weights:{title:"Berat & Uniformity",fields:[
+ ["date","Tarikh Timbang","date",1],["flockId","Flock","select",1,"flocks"],
+ ["sex","Jantina","select",1,["Betina","Jantan","Campuran"]],
+ ["sample","Bilangan Sampel","number",1],["avg","Berat Purata (kg)","number",1],
+ ["uniformity","Uniformity (%)","number"],["cv","CV (%)","number"],
+ ["notes","Catatan","textarea"]
+ ],cols:["TARIKH","FLOCK","JANTINA","SAMPEL","PURATA KG","UNIFORMITY","CV"]},
+ vaccines:{title:"Program Vaksin",fields:[
+ ["date","Tarikh Vaksin","date",1],["flockId","Flock","select",1,"flocks"],
+ ["vaccine","Nama Vaksin","text",1],["method","Kaedah Pemberian","text"],
+ ["dose","Dos / Kuantiti","text"],
+ ["done","Status","select",1,["Belum Dibuat","Selesai","Ditangguhkan"]],
+ ["notes","Catatan","textarea"]
+ ],cols:["TARIKH","FLOCK","VAKSIN","KAEDAH","DOS","STATUS"]}
+};
+
+function head(title,sub,actions=""){
+ return `<div class="page-head"><div><h2>${title}</h2><p>${sub}</p></div><div class="actions">${actions}</div></div>`;
+}
+function stat(label,value,foot,icon){
+ return `<div class="stat"><span class="stat-icon">${icon}</span><div class="stat-label">${label}</div><div class="stat-value">${value}</div><div class="stat-foot">${foot}</div></div>`;
+}
+function table(headers,rows){
+ return `<div class="table-wrap"><table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.length?rows.join(""):`<tr><td colspan="${headers.length}" class="empty">Tiada rekod. Tekan Tambah Rekod untuk bermula.</td></tr>`}</tbody></table></div>`;
+}
+function banner(){
+ return `<div class="hero"><img src="assets/breeder-pro-360-banner.png" alt="BREEDER PRO 360"
+ onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+ <div class="hero-fallback"><h1>BREEDER <span>PRO</span> 360</h1>
+ <p>SMART BREEDER FARM MANAGEMENT SYSTEM</p></div></div>`;
+}
+function render(){
+ $("#farmSwitcher").innerHTML=store.farms.map(f=>`<option value="${esc(f.id)}" ${f.id===activeId?"selected":""}>${esc(f.name)}</option>`).join("");
+ let [t,s]=titles[page];$("#topTitle").textContent=t;$("#topSub").textContent=s;
+ const pages={dashboard:dashboardPage,houses:housesPage,flocks:()=>modulePage("flocks"),
+ eggs:()=>modulePage("eggs"),feed:()=>modulePage("feed"),mortality:()=>modulePage("mortality"),
+ weights:()=>modulePage("weights"),vaccines:()=>modulePage("vaccines"),
+ reports:reportsPage,settings:settingsPage,backup:backupPage};
+ $("#content").innerHTML=pages[page]();
+ $$(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+}
+function go(p){page=p;searchText="";$("#sidebar").classList.remove("open");render()}
+$$(".nav button").forEach(b=>b.onclick=()=>go(b.dataset.page));
+$("#menuBtn").onclick=()=>$("#sidebar").classList.toggle("open");
+$("#farmSwitcher").onchange=e=>{activeId=e.target.value;save();render();notify("Farm ditukar.");};
+
+function dashboardPage(){
+ const birds=totalBirds(),eggs=todaySum("eggs","total"),feed=todaySum("feed","kg");
+ const death=todaySum("mortality","deaths"),cull=todaySum("mortality","culls");
+ const rate=birds?eggs/birds*100:0;
+ const houses=db().houses.map(h=>{
+  let count=activeFlocks().filter(f=>f.house===h.name).reduce((s,f)=>s+live(f),0);
+  let pct=h.capacity?Math.min(100,count/h.capacity*100):(count?100:0);
+  return `<div class="bar-item"><label>${esc(h.name)}</label><div class="progress"><span style="width:${pct}%"></span></div><b>${fmt(count)}</b></div>`;
+ }).join("");
+ const flocks=activeFlocks().slice(0,8).map(f=>`<tr>
+ <td><b>${esc(f.name)}</b></td><td>${esc(f.house)}</td><td>${ageText(f.startDate)}</td>
+ <td>${fmt(f.female)}</td><td>${fmt(f.male)}</td><td><b>${fmt(live(f))}</b></td></tr>`);
+ return banner()+head("Farm Overview",`Selamat datang ke ${esc(farm().name)}. Ringkasan operasi hari ini.`)+
+ `<div class="stats">
+ ${stat("TOTAL LIVE BIRDS",fmt(birds),"Jumlah ayam hidup","♧")}
+ ${stat("EGG PRODUCTION",fmt(eggs),"Biji telur hari ini","◉")}
+ ${stat("FEED CONSUMPTION",fmt(feed)+" kg","Penggunaan hari ini","▤")}
+ ${stat("MORTALITY + CULLING",fmt(death+cull),"Rekod hari ini","✚")}
+ </div>
+ <div class="grid2">
+ <div class="card"><div class="card-head"><h3>HOUSE POPULATION</h3><small>${db().houses.length} rumah</small></div>
+ <div class="bar-list">${houses||'<div class="empty">Belum ada rumah ayam.</div>'}</div></div>
+ <div class="card"><div class="card-head"><h3>DAILY EGG PERFORMANCE</h3><small>Hari ini</small></div>
+ <div style="text-align:center;padding:12px">
+ <div style="font:800 38px Montserrat;color:var(--gold)">${rate.toFixed(1)}%</div>
+ <div style="color:var(--muted);font-size:10px;margin:5px 0 16px">Kadar pengeluaran telur anggaran</div>
+ <div class="progress" style="height:10px"><span style="width:${Math.min(100,rate)}%"></span></div>
+ <p style="color:var(--muted);font-size:10px">${fmt(eggs)} telur / ${fmt(birds)} ekor hidup</p>
+ </div></div></div>
+ <div class="card"><div class="card-head"><h3>ACTIVE FLOCKS</h3><button class="btn small" onclick="go('flocks')">Lihat semua →</button></div>
+ ${table(["FLOCK","RUMAH","UMUR","BETINA","JANTAN","JUMLAH HIDUP"],flocks)}</div>`;
+}
+
+function modulePage(m){
+ const c=configs[m],data=db()[m];
+ const filtered=data.filter(x=>JSON.stringify(x).toLowerCase().includes(searchText.toLowerCase()));
+ const rows=filtered.map(x=>{
+  let a=[];
+  if(m==="flocks")a=[esc(x.name),esc(x.house),esc(x.breed),dateFmt(x.startDate),ageText(x.startDate),fmt(x.female),fmt(x.male),fmt(live(x)),`<span class="pill ${x.status==="Aktif"?"good":""}">${esc(x.status)}</span>`];
+  if(m==="eggs")a=[dateFmt(x.date),flockName(x.flockId),fmt(x.total),fmt(x.good),fmt(x.cracked),fmt(x.dirty),fmt(x.double)];
+  if(m==="feed")a=[dateFmt(x.date),flockName(x.flockId),esc(x.feedType),fmt(x.kg),fmt(x.grams)];
+  if(m==="mortality")a=[dateFmt(x.date),flockName(x.flockId),fmt(x.deaths),fmt(x.culls),esc(x.cause)];
+  if(m==="weights")a=[dateFmt(x.date),flockName(x.flockId),esc(x.sex),fmt(x.sample),fmt(x.avg),fmt(x.uniformity)+"%",fmt(x.cv)+"%"];
+  if(m==="vaccines")a=[dateFmt(x.date),flockName(x.flockId),esc(x.vaccine),esc(x.method),esc(x.dose),`<span class="pill ${x.done==="Selesai"?"good":x.done==="Ditangguhkan"?"bad":"gold"}">${esc(x.done)}</span>`];
+  return `<tr>${a.map(v=>`<td>${v??"-"}</td>`).join("")}<td>
+  <button class="btn small" onclick="editRecord('${m}','${x.id}')">Edit</button>
+  <button class="btn small red" onclick="deleteRecord('${m}','${x.id}')">Padam</button></td></tr>`;
+ });
+ return head(c.title,`Rekod ${c.title.toLowerCase()} untuk ${esc(farm().name)}.`,
+ `<button class="btn gold" onclick="openForm('${m}')">＋ Tambah Rekod</button>`)+
+ `<div class="toolbar"><input class="search" placeholder="Cari rekod..." value="${esc(searchText)}" oninput="setSearch(this.value)">
+ <span class="pill">${filtered.length} rekod</span></div>
+ <div class="card">${table([...c.cols,"TINDAKAN"],rows)}</div>`;
+}
+function setSearch(v){searchText=v;let y=scrollY;render();scrollTo(0,y)}
+
+function housesPage(){
+ const cards=db().houses.map(h=>{
+  const fs=activeFlocks().filter(f=>f.house===h.name);
+  const birds=fs.reduce((s,f)=>s+live(f),0);
+  return `<div class="house-card"><div style="display:flex;justify-content:space-between;gap:5px"><h3>${esc(h.name)}</h3><span class="pill">${fs.length} flock</span></div>
+  <p>${esc(h.notes||"Rumah ayam")}</p><div class="house-number">${fmt(birds)}</div><p>Anggaran ayam hidup</p>
+  <p>Kapasiti: ${fmt(h.capacity)||"Belum ditetapkan"}</p>
+  <div class="actions"><button class="btn small" onclick="editHouse('${h.id}')">Edit</button><button class="btn small red" onclick="deleteHouse('${h.id}')">Padam</button></div></div>`;
+ }).join("");
+ return head("Pengurusan Rumah","Urus rumah ayam dalam "+esc(farm().name),
+ `<button class="btn gold" onclick="houseForm()">＋ Tambah Rumah</button>`)+
+ `<div class="house-grid">${cards||'<div class="card empty">Tiada rumah.</div>'}</div>`;
+}
+
+function reportsPage(){
+ const eggs=db().eggs.reduce((s,x)=>s+n(x.total),0);
+ const feed=db().feed.reduce((s,x)=>s+n(x.kg),0);
+ const deaths=db().mortality.reduce((s,x)=>s+n(x.deaths),0);
+ const culls=db().mortality.reduce((s,x)=>s+n(x.culls),0);
+ return head("Laporan","Ringkasan prestasi "+esc(farm().name))+
+ `<div class="stats">
+ ${stat("AYAM HIDUP",fmt(totalBirds()),"Flock aktif","♧")}
+ ${stat("JUMLAH TELUR",fmt(eggs),"Semua rekod","◉")}
+ ${stat("MAKANAN",fmt(feed)+" kg","Semua rekod","▤")}
+ ${stat("KEMATIAN + CULLING",fmt(deaths+culls),"Semua rekod","✚")}
+ </div><div class="grid3">
+ ${reportCard("Pengeluaran Telur",fmt(eggs)+" biji telur.","eggs")}
+ ${reportCard("Penggunaan Makanan",fmt(feed)+" kg makanan.","feed")}
+ ${reportCard("Kematian & Culling",fmt(deaths)+" kematian · "+fmt(culls)+" culling","mortality")}
+ ${reportCard("Berat & Uniformity","Rekod berat badan flock.","weights")}
+ ${reportCard("Program Vaksin","Rekod vaksinasi.","vaccines")}
+ ${reportCard("Rekod Flock","Senarai flock ladang.","flocks")}
+ </div>`;
+}
+function reportCard(title,desc,m){
+ return `<div class="report-card"><h3>${title}</h3><p>${desc}</p><button class="btn small" onclick="exportCSV('${m}')">Export CSV</button></div>`;
+}
+
+function settingsPage(){
+ const rows=store.farms.map(f=>`<tr><td><b>${esc(f.name)}</b></td><td>${esc(f.location||"-")}</td><td>${f.db.houses.length}</td>
+ <td>${f.id===activeId?'<span class="pill good">Aktif</span>':'<button class="btn small" onclick="switchFarm(\''+f.id+'\')">Pilih</button>'}</td>
+ <td><button class="btn small" onclick="renameFarm('${f.id}')">Edit</button>
+ ${f.id!=="gurun1"?`<button class="btn small red" onclick="deleteFarm('${f.id}')">Padam</button>`:""}</td></tr>`);
+ return head("Pengurusan Farm","Tambah dan urus banyak ladang.",`<button class="btn gold" onclick="addFarm()">＋ Tambah Farm</button>`)+
+ `<div class="notice">Setiap farm mempunyai pangkalan rekod berasingan pada browser ini. Menukar farm tidak mencampurkan data ladang.</div>
+ <div class="card"><div class="card-head"><h3>SENARAI LADANG</h3><span class="pill">${store.farms.length} farm</span></div>
+ ${table(["NAMA FARM","LOKASI","RUMAH","STATUS","TINDAKAN"],rows)}</div>
+ <div class="card" style="margin-top:14px"><div class="card-head"><h3>RUMAH AYAM — ${esc(farm().name)}</h3>
+ <button class="btn small gold" onclick="houseForm()">＋ Tambah</button></div>
+ ${table(["NAMA RUMAH","KAPASITI","CATATAN"],db().houses.map(h=>`<tr><td>${esc(h.name)}</td><td>${fmt(h.capacity)}</td><td>${esc(h.notes)}</td></tr>`))}</div>`;
+}
+function backupPage(){
+ return head("Backup & Restore","Urus keselamatan dan pemindahan data.")+
+ `<div class="notice">Penting: Data disimpan dalam browser/peranti ini. Buat backup berkala. Backup JSON boleh digunakan untuk memindahkan rekod ke peranti lain.</div>
+ <div class="grid3">
+ <div class="report-card"><h3>BACKUP FARM AKTIF</h3><p>Simpan semua rekod farm yang sedang dipilih.</p><button class="btn gold" onclick="backupFarm()">Muat Turun JSON</button></div>
+ <div class="report-card"><h3>BACKUP SEMUA FARM</h3><p>Simpan keseluruhan ladang dan rekod.</p><button class="btn gold" onclick="backupAll()">Backup Semua</button></div>
+ <div class="report-card"><h3>RESTORE DATA</h3><p>Pulihkan rekod daripada fail JSON.</p><button class="btn" onclick="$('#restoreFile').click()">Pilih Fail</button><input id="restoreFile" type="file" accept=".json" hidden onchange="restoreData(this)"></div>
+ </div>
+ <div class="card" style="margin-top:14px"><h3 style="font:700 13px Montserrat">EXPORT EXCEL (CSV)</h3><p style="font-size:10px;color:var(--muted)">Fail CSV boleh dibuka dengan Microsoft Excel.</p>
+ <div class="actions">${Object.keys(configs).map(m=>`<button class="btn small" onclick="exportCSV('${m}')">${configs[m].title}</button>`).join("")}</div></div>
+ <div class="card" style="margin-top:14px"><h3 style="font:700 13px Montserrat">RESET DATA FARM</h3><p style="font-size:10px;color:var(--muted)">Padam semua rekod operasi farm aktif. Rumah ayam dikekalkan.</p>
+ <button class="btn red" onclick="resetFarm()">Reset Data Farm Aktif</button></div>`;
+}
+
+/* FORM HANDLING */
+function fieldHTML(f,val){
+ let [key,label,type,required,source]=f,req=required?"required":"",html="";
+ if(type==="select"){
+  let opts=source==="houses"?houseOptions():source==="flocks"?flockOptions():(source||[]).map(v=>({value:v,label:v}));
+  html=`<select name="${key}" ${req}><option value="">Pilih...</option>${opts.map(o=>`<option value="${esc(o.value)}" ${String(val??"")===String(o.value)?"selected":""}>${esc(o.label)}</option>`).join("")}</select>`;
+ }else if(type==="textarea")html=`<textarea name="${key}" ${req}>${esc(val||"")}</textarea>`;
+ else html=`<input name="${key}" type="${type}" ${req} ${type==="number"?'min="0" step="any"':''} value="${esc(val??(type==="date"?today():""))}">`;
+ return `<div class="field ${type==="textarea"?"full":""}"><label>${label}${required?" *":""}</label>${html}</div>`;
+}
+function openForm(m,id=null){
+ if((m==="flocks"||m!=="flocks")&&m!=="flocks"&&db().flocks.length===0){notify("Tambah rekod flock terlebih dahulu.");return}
+ moduleNow=m;editingId=id;
+ let item=id?db()[m].find(x=>x.id===id):{};
+ $("#modalTitle").textContent=(id?"Edit ":"Tambah ")+configs[m].title;
+ $("#formFields").innerHTML=configs[m].fields.map(f=>fieldHTML(f,item?.[f[0]])).join("");
+ $("#modalBg").classList.add("show");
+}
+function closeModal(){$("#modalBg").classList.remove("show");moduleNow=null;editingId=null}
+$("#modalBg").onclick=e=>{if(e.target.id==="modalBg")closeModal()};
+$("#recordForm").onsubmit=e=>{
+ e.preventDefault();let m=moduleNow;if(!m)return;
+ let fd=new FormData(e.target),obj={};
+ configs[m].fields.forEach(f=>{let v=fd.get(f[0]);obj[f[0]]=f[2]==="number"?n(v):String(v??"").trim()});
+ if(m==="mortality"&&!obj.deaths&&!obj.culls){notify("Masukkan jumlah kematian atau culling.");return}
+ if(m==="eggs"&&obj.good&&n(obj.good)>n(obj.total)){notify("Telur baik tidak boleh melebihi jumlah telur.");return}
+ if(m==="mortality"){
+  let flock=db().flocks.find(f=>f.id===obj.flockId);
+  if(flock&&n(obj.deaths)+n(obj.culls)>live(flock)+(editingId?0:0)){if(!confirm("Jumlah kematian dan culling melebihi anggaran ayam hidup. Teruskan?"))return}
+ }
+ if(editingId){let i=db()[m].findIndex(x=>x.id===editingId);if(i>=0)db()[m][i]={...db()[m][i],...obj}}
+ else{obj.id=uid();db()[m].push(obj)}
+ save();closeModal();render();notify("Rekod berjaya disimpan.");
+};
+function editRecord(m,id){openForm(m,id)}
+function deleteRecord(m,id){
+ if(!confirm("Padam rekod ini?"))return;
+ db()[m]=db()[m].filter(x=>x.id!==id);save();render();notify("Rekod dipadam.");
+}
+
+/* HOUSE MANAGEMENT */
+function houseForm(id=null){
+ let h=id?db().houses.find(x=>x.id===id):{};
+ let name=prompt("Nama rumah ayam:",h?.name||"Rumah "+(db().houses.length+1));
+ if(name===null||!name.trim())return;
+ let cap=prompt("Kapasiti rumah (ekor):",h?.capacity||"");
+ if(cap===null)return;
+ let notes=prompt("Catatan:",h?.notes||"")||"";
+ if(id){
+  const old=h.name;
+  h.name=name.trim();h.capacity=n(cap);h.notes=notes;
+  if(old!==h.name)db().flocks.forEach(f=>{if(f.house===old)f.house=h.name});
+ }else db().houses.push({id:uid(),name:name.trim(),capacity:n(cap),notes});
+ save();render();notify("Rumah disimpan.");
+}
+function editHouse(id){houseForm(id)}
+function deleteHouse(id){
+ let h=db().houses.find(x=>x.id===id);if(!h)return;
+ if(db().flocks.some(f=>f.house===h.name)){alert("Rumah ini masih mempunyai flock. Pindahkan flock dahulu.");return}
+ if(!confirm("Padam rumah "+h.name+"?"))return;
+ db().houses=db().houses.filter(x=>x.id!==id);save();render();
+}
+
+/* FARM MANAGEMENT */
+function addFarm(){
+ let name=prompt("Nama farm baharu:");if(name===null||!name.trim())return;
+ if(store.farms.some(f=>f.name.toLowerCase()===name.trim().toLowerCase())){alert("Nama farm sudah digunakan.");return}
+ let location=prompt("Lokasi farm:")||"";
+ let count=Math.max(0,Math.min(100,parseInt(prompt("Jumlah rumah ayam?","4"),10)||0));
+ let d=freshDB();d.houses=Array.from({length:count},(_,i)=>({id:uid(),name:"Rumah "+(i+1),capacity:0,notes:""}));
+ let f={id:uid(),name:name.trim(),location,db:d};
+ store.farms.push(f);activeId=f.id;save();render();notify("Farm baharu ditambah.");
+}
+function renameFarm(id){
+ let f=store.farms.find(x=>x.id===id);if(!f)return;
+ let name=prompt("Nama farm:",f.name);if(name===null||!name.trim())return;
+ f.name=name.trim();f.location=prompt("Lokasi:",f.location||"")??f.location;
+ save();render();notify("Maklumat farm dikemas kini.");
+}
+function switchFarm(id){activeId=id;save();render();notify("Farm ditukar.")}
+function deleteFarm(id){
+ if(store.farms.length===1){alert("Sekurang-kurangnya satu farm mesti dikekalkan.");return}
+ let f=store.farms.find(x=>x.id===id);
+ if(!confirm("Padam "+f.name+" dan semua rekodnya? Tindakan tidak boleh dipulihkan."))return;
+ store.farms=store.farms.filter(x=>x.id!==id);
+ if(activeId===id)activeId=store.farms[0].id;
+ save();render();notify("Farm dipadam.");
+}
+
+/* BACKUP / CSV */
+function download(name,data,type){
+ let blob=new Blob([data],{type}),url=URL.createObjectURL(blob);
+ let a=document.createElement("a");a.href=url;a.download=name;a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function backupFarm(){
+ download("BREEDER_PRO_360_"+farm().name.replace(/\W+/g,"_")+".json",
+ JSON.stringify({version:1,farm:farm()},null,2),"application/json");
+ notify("Backup farm dimuat turun.");
+}
+function backupAll(){
+ download("BREEDER_PRO_360_ALL_FARMS.json",
+ JSON.stringify({version:1,farms:store.farms},null,2),"application/json");
+ notify("Backup semua farm dimuat turun.");
+}
+function validFarm(f){
+ return f&&typeof f.id==="string"&&typeof f.name==="string"&&f.db&&
+ ["houses","flocks","eggs","feed","mortality","weights","vaccines"].every(k=>Array.isArray(f.db[k]));
+}
+function restoreData(input){
+ let file=input.files[0];if(!file)return;
+ let r=new FileReader();
+ r.onload=()=>{
+  try{
+   let x=JSON.parse(r.result);
+   if(Array.isArray(x.farms)){
+    if(!x.farms.length||!x.farms.every(validFarm))throw Error("Struktur farm tidak sah");
+    if(!confirm("Restore semua farm? Data semasa akan digantikan."))return;
+    store={farms:x.farms};activeId=store.farms[0].id;
+   }else if(validFarm(x.farm)){
+    if(!confirm("Import farm ini? Data dengan ID sama akan digantikan."))return;
+    let i=store.farms.findIndex(f=>f.id===x.farm.id);
+    if(i>=0)store.farms[i]=x.farm;else store.farms.push(x.farm);
+    activeId=x.farm.id;
+   }else throw Error("Format backup tidak dikenali");
+   save();render();notify("Restore berjaya.");
+  }catch(e){alert("Fail backup tidak sah: "+e.message)}
+  finally{input.value=""}
+ };
+ r.readAsText(file);
+}
+function exportCSV(m){
+ let rows=db()[m];if(!rows.length){notify("Tiada rekod untuk dieksport.");return}
+ let keys=configs[m].fields.map(f=>f[0]);
+ let csv=[keys.join(","),...rows.map(r=>keys.map(k=>'"'+String(r[k]??"").replace(/"/g,'""')+'"').join(","))].join("\r\n");
+ download("BREEDER_PRO_360_"+m+"_"+today()+".csv","\uFEFF"+csv,"text/csv;charset=utf-8");
+}
+function resetFarm(){
+ if(!confirm("Reset semua rekod operasi farm aktif?"))return;
+ if(!confirm("Pengesahan terakhir. Pastikan backup sudah dibuat."))return;
+ let d=db();d.flocks=[];d.eggs=[];d.feed=[];d.mortality=[];d.weights=[];d.vaccines=[];
+ save();render();notify("Rekod operasi telah direset.");
+}
+
+/* START */
+save();
+render();
+</script>
+</body>
+</html>
