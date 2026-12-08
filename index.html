@@ -5,13 +5,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b1422">
-<title>BREEDER PRO 360 | Smart Farm Management</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<title>BREEDER PRO 360</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
---bg:#0a1321;--panel:#111e30;--panel2:#192a40;
---gold:#d9b875;--gold2:#f2d99f;--silver:#e4e9ef;
+--bg:#091321;--panel:#111f32;--panel2:#192a40;
+--gold:#d9b875;--gold2:#f2d99f;--silver:#e8edf3;
 --text:#edf2f8;--muted:#91a2b8;--line:#293b52;
 --green:#48c69c;--red:#f07880;--blue:#70afe9;
 }
@@ -19,60 +18,60 @@
 body{margin:0;background:var(--bg);color:var(--text);font:14px Inter,sans-serif}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-.app{min-height:100vh}
 .sidebar{
- position:fixed;inset:0 auto 0 0;width:250px;z-index:20;
+ position:fixed;inset:0 auto 0 0;width:250px;z-index:30;
  background:#0d1929;border-right:1px solid var(--line);
  padding:20px 14px;overflow:auto;transition:.25s
 }
 .brand{padding:7px 8px 20px;border-bottom:1px solid var(--line);margin-bottom:17px}
 .brand-row{display:flex;align-items:center;gap:11px}
-.brand-icon{width:43px;height:43px;border:1px solid #927b4d;border-radius:12px;
- display:grid;place-items:center;font-size:24px;color:var(--gold);
- background:linear-gradient(145deg,#2b3c55,#111d2e)}
+.brand-icon{
+ width:44px;height:44px;border:1px solid #927b4d;border-radius:12px;
+ display:grid;place-items:center;font-size:25px;color:var(--gold);
+ background:linear-gradient(145deg,#2b3c55,#111d2e)
+}
 .brand h1{font:900 16px Montserrat;margin:0;letter-spacing:-.6px}
 .brand h1 span{color:var(--gold)}
 .brand small{display:block;color:var(--muted);font-size:8px;letter-spacing:1px;margin-top:5px}
 .nav-label{font-size:9px;color:#657991;letter-spacing:1.5px;font-weight:800;padding:13px 10px 6px}
-.nav button{width:100%;display:flex;align-items:center;gap:11px;background:none;border:0;
- color:#aab9ca;padding:11px 12px;border-radius:8px;text-align:left;margin:2px 0;
- font-weight:600;font-size:12px}
+.nav button{
+ width:100%;display:flex;align-items:center;gap:11px;background:none;border:0;
+ color:#aab9ca;padding:11px 12px;border-radius:8px;text-align:left;
+ margin:2px 0;font-weight:600;font-size:12px
+}
 .nav button:hover,.nav button.active{background:#203149;color:var(--gold2)}
 .nav button.active{box-shadow:inset 3px 0 var(--gold)}
 .nav-icon{width:20px;text-align:center;font-size:16px}
-.side-footer{border-top:1px solid var(--line);margin-top:25px;padding:14px 10px;
- color:#72849b;font-size:9px;line-height:1.8}
+.side-footer{border-top:1px solid var(--line);margin-top:25px;padding:14px 10px;color:#72849b;font-size:9px;line-height:1.8}
 .main{margin-left:250px;min-height:100vh}
-.topbar{height:68px;position:sticky;top:0;z-index:15;background:#0e1929;
+.topbar{
+ height:68px;position:sticky;top:0;z-index:15;background:#0e1929;
  border-bottom:1px solid var(--line);display:flex;align-items:center;
- justify-content:space-between;padding:0 27px;gap:12px}
+ justify-content:space-between;padding:0 27px;gap:12px
+}
 .topbar h2{font:700 15px Montserrat;margin:0}
 .topbar small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
 .top-actions{display:flex;align-items:center;gap:8px}
 .farm-select{width:auto;min-width:155px;max-width:210px}
 .content{padding:24px 27px 50px;max-width:1550px;margin:auto}
-.hero{position:relative;overflow:hidden;border:1px solid #79623d;border-radius:15px;
- background:#101d30;margin-bottom:22px}
-.hero img{display:block;width:100%;height:auto;min-height:155px;max-height:285px;object-fit:cover}
-.hero-fallback{display:none;padding:30px;text-align:center}
-.hero-fallback h1{font:900 clamp(25px,5vw,48px) Montserrat;margin:0;color:var(--silver)}
-.hero-fallback span{color:var(--gold)}
-.hero-fallback p{font-size:11px;letter-spacing:2px;color:var(--gold2)}
+.hero{position:relative;overflow:hidden;border:1px solid #79623d;border-radius:15px;background:#101d30;margin-bottom:22px}
+.hero img{display:block;width:100%;height:auto;min-height:150px;max-height:300px;object-fit:cover}
+.hero-fallback{display:none;text-align:center;padding:38px 15px;background:linear-gradient(130deg,#0b1728,#203149)}
+.hero-fallback h1{font:900 clamp(26px,5vw,48px) Montserrat;margin:0;color:var(--silver)}
+.hero-fallback h1 span{color:var(--gold)}
+.hero-fallback p{font-size:10px;letter-spacing:2px;color:var(--gold2)}
 .page-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:19px}
 .page-head h2{font:800 22px Montserrat;margin:0}
 .page-head p{color:var(--muted);font-size:11px;margin:6px 0 0}
 .actions{display:flex;gap:7px;flex-wrap:wrap}
-.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);
- padding:9px 13px;border-radius:8px;font-size:11px;font-weight:700}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:9px 13px;border-radius:8px;font-size:11px;font-weight:700}
 .btn:hover{filter:brightness(1.18)}
 .btn.gold{background:linear-gradient(130deg,#efd59c,#b68b48);color:#172033;border:0}
 .btn.red{color:#ff9ca2;border-color:#74404a}
 .btn.small{padding:6px 9px;font-size:10px}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
-.stat{background:linear-gradient(145deg,#172940,#101d30);border:1px solid var(--line);
- border-radius:12px;padding:16px;position:relative;overflow:hidden}
-.stat:after{content:"";position:absolute;width:85px;height:85px;border-radius:50%;
- background:#d9b8750c;right:-28px;top:-30px}
+.stat{background:linear-gradient(145deg,#172940,#101d30);border:1px solid var(--line);border-radius:12px;padding:16px;position:relative;overflow:hidden}
+.stat:after{content:"";position:absolute;width:85px;height:85px;border-radius:50%;background:#d9b8750c;right:-28px;top:-30px}
 .stat-label{color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.4px}
 .stat-value{font:800 24px Montserrat;margin:10px 0 5px;letter-spacing:-1px}
 .stat-foot{font-size:9px;color:var(--muted)}
@@ -107,14 +106,11 @@ tr:last-child td{border-bottom:0}
 .house-number{font:800 23px Montserrat;color:var(--gold);margin-top:15px}
 .toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
 .search{max-width:280px}
-input,select,textarea{background:#0c1828;border:1px solid var(--line);color:var(--text);
- border-radius:8px;padding:10px 11px;outline:none;width:100%}
+input,select,textarea{background:#0c1828;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:10px 11px;outline:none;width:100%}
 input:focus,select:focus,textarea:focus{border-color:var(--gold)}
-.modal-bg{position:fixed;inset:0;background:#000b;z-index:40;display:none;
- align-items:center;justify-content:center;padding:14px}
+.modal-bg{position:fixed;inset:0;background:#000b;z-index:40;display:none;align-items:center;justify-content:center;padding:14px}
 .modal-bg.show{display:flex}
-.modal{width:min(570px,100%);max-height:90vh;overflow:auto;background:#14243a;
- border:1px solid #46566c;border-radius:14px;padding:21px}
+.modal{width:min(570px,100%);max-height:90vh;overflow:auto;background:#14243a;border:1px solid #46566c;border-radius:14px;padding:21px}
 .modal h3{font:800 17px Montserrat;margin:0 0 17px}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .field{display:flex;flex-direction:column;gap:6px}
@@ -122,13 +118,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold)}
 .field label{font-size:10px;color:#b9c7d6;font-weight:700}
 textarea{min-height:70px;resize:vertical}
 .modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:17px}
-.notice{padding:12px 14px;background:#302a1d;border:1px solid #665536;color:#eed9a5;
- border-radius:8px;font-size:10px;line-height:1.7;margin-bottom:15px}
+.notice{padding:12px 14px;background:#302a1d;border:1px solid #665536;color:#eed9a5;border-radius:8px;font-size:10px;line-height:1.7;margin-bottom:15px}
 .report-card{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:16px}
 .report-card h3{font:700 12px Montserrat;margin:0 0 8px}
 .report-card p{color:var(--muted);font-size:10px;line-height:1.7}
-.toast{position:fixed;bottom:20px;right:20px;background:#173b34;color:#a4f1d6;
- border:1px solid #367e6b;padding:12px 17px;border-radius:9px;display:none;z-index:60;font-size:11px}
+.toast{position:fixed;bottom:20px;right:20px;background:#173b34;color:#a4f1d6;border:1px solid #367e6b;padding:12px 17px;border-radius:9px;display:none;z-index:60;font-size:11px}
 .toast.show{display:block}
 .mobile-menu{display:none}
 @media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.house-grid{grid-template-columns:repeat(2,1fr)}}
@@ -139,20 +133,18 @@ textarea{min-height:70px;resize:vertical}
  .farm-select{min-width:110px;max-width:145px;font-size:10px}
  .grid2{grid-template-columns:1fr}.house-grid{grid-template-columns:repeat(2,1fr)}
  .page-head{align-items:flex-start;flex-direction:column}
- .hero img{min-height:110px;object-fit:cover}
+ .hero img{min-height:110px}
  .hide-mobile{display:none}
 }
 @media(max-width:390px){.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
 </style>
 </head>
 <body>
-<div class="app">
 <aside class="sidebar" id="sidebar">
  <div class="brand">
   <div class="brand-row">
    <div class="brand-icon">♟</div>
-   <div><h1>BREEDER <span>PRO 360</span></h1>
-   <small>SMART BREEDER FARM MANAGEMENT</small></div>
+   <div><h1>BREEDER <span>PRO 360</span></h1><small>SMART BREEDER FARM MANAGEMENT</small></div>
   </div>
  </div>
  <nav class="nav">
@@ -171,23 +163,22 @@ textarea{min-height:70px;resize:vertical}
   <button data-page="settings"><span class="nav-icon">⚙</span>Pengurusan Farm</button>
   <button data-page="backup"><span class="nav-icon">⇅</span>Backup & Restore</button>
  </nav>
- <div class="side-footer">BREEDER PRO 360<br>SMART FARM MANAGEMENT<br>VERSION 1.1 PREMIUM</div>
+ <div class="side-footer">BREEDER PRO 360<br>SMART FARM MANAGEMENT<br>VERSION 1.2 PREMIUM</div>
 </aside>
 
 <main class="main">
- <header class="topbar">
-  <div style="display:flex;align-items:center;gap:11px">
-   <button class="btn mobile-menu" id="menuBtn">☰</button>
-   <div><h2 id="topTitle">Dashboard</h2><small id="topSub">Farm overview</small></div>
-  </div>
-  <div class="top-actions">
-   <select class="farm-select" id="farmSwitcher" aria-label="Pilih farm"></select>
-   <button class="btn hide-mobile" onclick="go('backup')">⇅ Backup</button>
-  </div>
- </header>
- <section class="content" id="content"></section>
+<header class="topbar">
+ <div style="display:flex;align-items:center;gap:11px">
+  <button class="btn mobile-menu" id="menuBtn">☰</button>
+  <div><h2 id="topTitle">Dashboard</h2><small id="topSub">Ringkasan operasi ladang</small></div>
+ </div>
+ <div class="top-actions">
+  <select class="farm-select" id="farmSwitcher" aria-label="Pilih farm"></select>
+  <button class="btn hide-mobile" onclick="go('backup')">⇅ Backup</button>
+ </div>
+</header>
+<section class="content" id="content"></section>
 </main>
-</div>
 
 <div class="modal-bg" id="modalBg">
  <div class="modal">
@@ -205,8 +196,10 @@ textarea{min-height:70px;resize:vertical}
 
 <script>
 "use strict";
-const STORE="BREEDER_PRO_360_V11";
+
+const STORE="BREEDER_PRO_360_V12";
 const ACTIVE="BREEDER_PRO_360_ACTIVE";
+const BANNER="https://amieismaiel-ux.github.io/Breeder-pro-360/assets/breeder-pro-360-banner.png";
 const $=s=>document.querySelector(s);
 const $$=s=>document.querySelectorAll(s);
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
@@ -214,9 +207,9 @@ const today=()=>new Date().toISOString().slice(0,10);
 const freshDB=()=>({houses:[],flocks:[],eggs:[],feed:[],mortality:[],weights:[],vaccines:[]});
 
 function initialStore(){
- const db=freshDB();
- db.houses=Array.from({length:4},(_,i)=>({id:uid(),name:"Rumah "+(i+1),capacity:0,notes:""}));
- return {farms:[{id:"gurun1",name:"Gurun Farm 1",location:"Gurun",db}]};
+ const d=freshDB();
+ d.houses=Array.from({length:4},(_,i)=>({id:uid(),name:"Rumah "+(i+1),capacity:0,notes:""}));
+ return {farms:[{id:"gurun1",name:"Gurun Farm 1",location:"Gurun",db:d}]};
 }
 function loadStore(){
  try{
@@ -313,19 +306,28 @@ function stat(label,value,foot,icon){
 function table(headers,rows){
  return `<div class="table-wrap"><table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.length?rows.join(""):`<tr><td colspan="${headers.length}" class="empty">Tiada rekod. Tekan Tambah Rekod untuk bermula.</td></tr>`}</tbody></table></div>`;
 }
+
+/* BANNER: alamat penuh GitHub Pages */
 function banner(){
- return `<div class="hero"><img src="/Breeder-pro-360/assets/breeder-pro-360-banner.png" alt="BREEDER PRO 360"
+ return `<div class="hero">
+ <img src="${BANNER}?v=12" alt="BREEDER PRO 360"
  onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
- <div class="hero-fallback"><h1>BREEDER <span>PRO</span> 360</h1>
- <p>SMART BREEDER FARM MANAGEMENT SYSTEM</p></div></div>`;
+ <div class="hero-fallback">
+ <h1>BREEDER <span>PRO</span> 360</h1>
+ <p>SMART BREEDER FARM MANAGEMENT SYSTEM</p>
+ </div></div>`;
 }
+
 function render(){
  $("#farmSwitcher").innerHTML=store.farms.map(f=>`<option value="${esc(f.id)}" ${f.id===activeId?"selected":""}>${esc(f.name)}</option>`).join("");
  let [t,s]=titles[page];$("#topTitle").textContent=t;$("#topSub").textContent=s;
- const pages={dashboard:dashboardPage,houses:housesPage,flocks:()=>modulePage("flocks"),
- eggs:()=>modulePage("eggs"),feed:()=>modulePage("feed"),mortality:()=>modulePage("mortality"),
+ const pages={
+ dashboard:dashboardPage,houses:housesPage,
+ flocks:()=>modulePage("flocks"),eggs:()=>modulePage("eggs"),
+ feed:()=>modulePage("feed"),mortality:()=>modulePage("mortality"),
  weights:()=>modulePage("weights"),vaccines:()=>modulePage("vaccines"),
- reports:reportsPage,settings:settingsPage,backup:backupPage};
+ reports:reportsPage,settings:settingsPage,backup:backupPage
+ };
  $("#content").innerHTML=pages[page]();
  $$(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
 }
@@ -397,7 +399,7 @@ function housesPage(){
   return `<div class="house-card"><div style="display:flex;justify-content:space-between;gap:5px"><h3>${esc(h.name)}</h3><span class="pill">${fs.length} flock</span></div>
   <p>${esc(h.notes||"Rumah ayam")}</p><div class="house-number">${fmt(birds)}</div><p>Anggaran ayam hidup</p>
   <p>Kapasiti: ${fmt(h.capacity)||"Belum ditetapkan"}</p>
-  <div class="actions"><button class="btn small" onclick="editHouse('${h.id}')">Edit</button><button class="btn small red" onclick="deleteHouse('${h.id}')">Padam</button></div></div>`;
+  <div class="actions"><button class="btn small" onclick="houseForm('${h.id}')">Edit</button><button class="btn small red" onclick="deleteHouse('${h.id}')">Padam</button></div></div>`;
  }).join("");
  return head("Pengurusan Rumah","Urus rumah ayam dalam "+esc(farm().name),
  `<button class="btn gold" onclick="houseForm()">＋ Tambah Rumah</button>`)+
@@ -434,28 +436,29 @@ function settingsPage(){
  <td><button class="btn small" onclick="renameFarm('${f.id}')">Edit</button>
  ${f.id!=="gurun1"?`<button class="btn small red" onclick="deleteFarm('${f.id}')">Padam</button>`:""}</td></tr>`);
  return head("Pengurusan Farm","Tambah dan urus banyak ladang.",`<button class="btn gold" onclick="addFarm()">＋ Tambah Farm</button>`)+
- `<div class="notice">Setiap farm mempunyai pangkalan rekod berasingan pada browser ini. Menukar farm tidak mencampurkan data ladang.</div>
+ `<div class="notice">Setiap farm mempunyai rekod berasingan pada browser ini. Menukar farm tidak mencampurkan data ladang.</div>
  <div class="card"><div class="card-head"><h3>SENARAI LADANG</h3><span class="pill">${store.farms.length} farm</span></div>
  ${table(["NAMA FARM","LOKASI","RUMAH","STATUS","TINDAKAN"],rows)}</div>
  <div class="card" style="margin-top:14px"><div class="card-head"><h3>RUMAH AYAM — ${esc(farm().name)}</h3>
  <button class="btn small gold" onclick="houseForm()">＋ Tambah</button></div>
  ${table(["NAMA RUMAH","KAPASITI","CATATAN"],db().houses.map(h=>`<tr><td>${esc(h.name)}</td><td>${fmt(h.capacity)}</td><td>${esc(h.notes)}</td></tr>`))}</div>`;
 }
+
 function backupPage(){
  return head("Backup & Restore","Urus keselamatan dan pemindahan data.")+
- `<div class="notice">Penting: Data disimpan dalam browser/peranti ini. Buat backup berkala. Backup JSON boleh digunakan untuk memindahkan rekod ke peranti lain.</div>
+ `<div class="notice">Data disimpan dalam browser/peranti ini. Buat backup berkala. Backup JSON boleh digunakan untuk memindahkan rekod ke peranti lain.</div>
  <div class="grid3">
  <div class="report-card"><h3>BACKUP FARM AKTIF</h3><p>Simpan semua rekod farm yang sedang dipilih.</p><button class="btn gold" onclick="backupFarm()">Muat Turun JSON</button></div>
  <div class="report-card"><h3>BACKUP SEMUA FARM</h3><p>Simpan keseluruhan ladang dan rekod.</p><button class="btn gold" onclick="backupAll()">Backup Semua</button></div>
  <div class="report-card"><h3>RESTORE DATA</h3><p>Pulihkan rekod daripada fail JSON.</p><button class="btn" onclick="$('#restoreFile').click()">Pilih Fail</button><input id="restoreFile" type="file" accept=".json" hidden onchange="restoreData(this)"></div>
  </div>
- <div class="card" style="margin-top:14px"><h3 style="font:700 13px Montserrat">EXPORT EXCEL (CSV)</h3><p style="font-size:10px;color:var(--muted)">Fail CSV boleh dibuka dengan Microsoft Excel.</p>
+ <div class="card" style="margin-top:14px"><h3 style="font:700 13px Montserrat">EXPORT CSV</h3><p style="font-size:10px;color:var(--muted)">Fail CSV boleh dibuka dengan Microsoft Excel.</p>
  <div class="actions">${Object.keys(configs).map(m=>`<button class="btn small" onclick="exportCSV('${m}')">${configs[m].title}</button>`).join("")}</div></div>
  <div class="card" style="margin-top:14px"><h3 style="font:700 13px Montserrat">RESET DATA FARM</h3><p style="font-size:10px;color:var(--muted)">Padam semua rekod operasi farm aktif. Rumah ayam dikekalkan.</p>
  <button class="btn red" onclick="resetFarm()">Reset Data Farm Aktif</button></div>`;
 }
 
-/* FORM HANDLING */
+/* FORM */
 function fieldHTML(f,val){
  let [key,label,type,required,source]=f,req=required?"required":"",html="";
  if(type==="select"){
@@ -466,7 +469,7 @@ function fieldHTML(f,val){
  return `<div class="field ${type==="textarea"?"full":""}"><label>${label}${required?" *":""}</label>${html}</div>`;
 }
 function openForm(m,id=null){
- if((m==="flocks"||m!=="flocks")&&m!=="flocks"&&db().flocks.length===0){notify("Tambah rekod flock terlebih dahulu.");return}
+ if(!db().flocks.length&&m!=="flocks"){notify("Tambah rekod flock terlebih dahulu.");return}
  moduleNow=m;editingId=id;
  let item=id?db()[m].find(x=>x.id===id):{};
  $("#modalTitle").textContent=(id?"Edit ":"Tambah ")+configs[m].title;
@@ -481,10 +484,6 @@ $("#recordForm").onsubmit=e=>{
  configs[m].fields.forEach(f=>{let v=fd.get(f[0]);obj[f[0]]=f[2]==="number"?n(v):String(v??"").trim()});
  if(m==="mortality"&&!obj.deaths&&!obj.culls){notify("Masukkan jumlah kematian atau culling.");return}
  if(m==="eggs"&&obj.good&&n(obj.good)>n(obj.total)){notify("Telur baik tidak boleh melebihi jumlah telur.");return}
- if(m==="mortality"){
-  let flock=db().flocks.find(f=>f.id===obj.flockId);
-  if(flock&&n(obj.deaths)+n(obj.culls)>live(flock)+(editingId?0:0)){if(!confirm("Jumlah kematian dan culling melebihi anggaran ayam hidup. Teruskan?"))return}
- }
  if(editingId){let i=db()[m].findIndex(x=>x.id===editingId);if(i>=0)db()[m][i]={...db()[m][i],...obj}}
  else{obj.id=uid();db()[m].push(obj)}
  save();closeModal();render();notify("Rekod berjaya disimpan.");
@@ -495,7 +494,7 @@ function deleteRecord(m,id){
  db()[m]=db()[m].filter(x=>x.id!==id);save();render();notify("Rekod dipadam.");
 }
 
-/* HOUSE MANAGEMENT */
+/* HOUSES */
 function houseForm(id=null){
  let h=id?db().houses.find(x=>x.id===id):{};
  let name=prompt("Nama rumah ayam:",h?.name||"Rumah "+(db().houses.length+1));
@@ -504,13 +503,11 @@ function houseForm(id=null){
  if(cap===null)return;
  let notes=prompt("Catatan:",h?.notes||"")||"";
  if(id){
-  const old=h.name;
-  h.name=name.trim();h.capacity=n(cap);h.notes=notes;
+  const old=h.name;h.name=name.trim();h.capacity=n(cap);h.notes=notes;
   if(old!==h.name)db().flocks.forEach(f=>{if(f.house===old)f.house=h.name});
  }else db().houses.push({id:uid(),name:name.trim(),capacity:n(cap),notes});
  save();render();notify("Rumah disimpan.");
 }
-function editHouse(id){houseForm(id)}
 function deleteHouse(id){
  let h=db().houses.find(x=>x.id===id);if(!h)return;
  if(db().flocks.some(f=>f.house===h.name)){alert("Rumah ini masih mempunyai flock. Pindahkan flock dahulu.");return}
@@ -518,7 +515,7 @@ function deleteHouse(id){
  db().houses=db().houses.filter(x=>x.id!==id);save();render();
 }
 
-/* FARM MANAGEMENT */
+/* FARMS */
 function addFarm(){
  let name=prompt("Nama farm baharu:");if(name===null||!name.trim())return;
  if(store.farms.some(f=>f.name.toLowerCase()===name.trim().toLowerCase())){alert("Nama farm sudah digunakan.");return}
@@ -544,7 +541,7 @@ function deleteFarm(id){
  save();render();notify("Farm dipadam.");
 }
 
-/* BACKUP / CSV */
+/* BACKUP */
 function download(name,data,type){
  let blob=new Blob([data],{type}),url=URL.createObjectURL(blob);
  let a=document.createElement("a");a.href=url;a.download=name;a.click();
@@ -599,7 +596,6 @@ function resetFarm(){
  save();render();notify("Rekod operasi telah direset.");
 }
 
-/* START */
 save();
 render();
 </script>
