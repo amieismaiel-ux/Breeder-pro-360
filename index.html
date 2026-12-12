@@ -622,5 +622,21 @@ save();
 render();
 })();
 </script>
+ <!-- BREEDER PRO 360 PWA SERVICE WORKER -->
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("./sw.js")
+      .then(function (registration) {
+        console.log("BREEDER PRO 360 PWA Ready");
+
+        registration.update();
+      })
+      .catch(function (error) {
+        console.error("PWA Registration Failed:", error);
+      });
+  });
+}
+</script>
 </body>
 </html>
