@@ -1,9 +1,10 @@
+
 {
   "id": "./",
   "name": "BREEDER PRO 360",
-  "short_name": "Breeder Pro",
+  "short_name": "BREEDER PRO",
   "description": "Smart Breeder Farm Management System",
-  "lang": "ms-MY",
+  "lang": "ms",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
